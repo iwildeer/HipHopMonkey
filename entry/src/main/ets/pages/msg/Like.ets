@@ -3,17 +3,17 @@ import { MessageReq, MessageRespData } from '../../dto/MessageResp';
 import MessageListViewModel from '../../ViewModel/MessageListViewModel';
 
 @Builder
-function MsgItem(item:MessageRespData,type:'0'|'1'|'2'){
+function MsgItem(row: RepeatItem<MessageRespData>,type:'0'|'1'|'2'){
   if (type==='0'){
     // 赞·踩
     Row({space:'40lpx'}){
       Row(){
-        Image(item.targetUserAvatar).width('90lpx').height('90lpx').borderRadius('45lpx').margin({top:'40lpx'})
+        Image(row.item.targetUserAvatar).width('90lpx').height('90lpx').borderRadius('45lpx').margin({top:'40lpx'})
       }.alignItems(VerticalAlign.Top)
       Column({space:'20lpx'}){
         Row({space:'20lpx'}){
-          Text(`${item.targetNickname}`).fontColor('#4c6184').fontSize('40lpx').fontWeight(600)
-          Text(`${item.msgItemTypeDesc}`).fontSize('40lpx').fontWeight(600)
+          Text(`${row.item.targetNickname}`).fontColor('#4c6184').fontSize('40lpx').fontWeight(600)
+          Text(`${row.item.msgItemTypeDesc}`).fontSize('40lpx').fontWeight(600)
         }.width('100%')
         .justifyContent(FlexAlign.Start)
 
@@ -21,7 +21,7 @@ function MsgItem(item:MessageRespData,type:'0'|'1'|'2'){
           Flex({alignItems:ItemAlign.Stretch}) {
              Row().width('5lpx')
                .backgroundColor('#e6e6e6').borderRadius('1lpx').margin({right:'20lpx'})
-            Text(`${item.content}`)
+            Text(`${row.item.content}`)
               .fontSize('30lpx')
               .fontColor('#555555')
               .maxLines(3)
@@ -34,7 +34,7 @@ function MsgItem(item:MessageRespData,type:'0'|'1'|'2'){
         .justifyContent(FlexAlign.Start)
 
         Row(){
-          Text(`${item.msgTime}`).fontSize('25lpx').fontColor('##b2b2b4')
+          Text(`${row.item.msgTime}`).fontSize('25lpx').fontColor('##b2b2b4')
         }.width('100%')
         .justifyContent(FlexAlign.Start)
 
@@ -51,24 +51,24 @@ function MsgItem(item:MessageRespData,type:'0'|'1'|'2'){
     // 评论
     Row({space:'40lpx'}){
       Row(){
-        Image(item.targetUserAvatar).width('90lpx').height('90lpx').borderRadius('45lpx').margin({top:'40lpx'})
+        Image(row.item.targetUserAvatar).width('90lpx').height('90lpx').borderRadius('45lpx').margin({top:'40lpx'})
       }.alignItems(VerticalAlign.Top)
       Column({space:'20lpx'}){
         Row({space:'20lpx'}){
-          Text(`${item.targetNickname}`).fontColor('#4c6184').fontSize('40lpx').fontWeight(600)
-          Text(`${item.msgItemTypeDesc}`).fontSize('40lpx').fontWeight(600)
+          Text(`${row.item.targetNickname}`).fontColor('#4c6184').fontSize('40lpx').fontWeight(600)
+          Text(`${row.item.msgItemTypeDesc}`).fontSize('40lpx').fontWeight(600)
         }.width('100%')
         .justifyContent(FlexAlign.Start)
 
         Row(){
-          Text(item.extraContent).fontSize('30lpx')
+          Text(row.item.extraContent).fontSize('30lpx')
         }.width('100%').padding({right:'40lpx'}).justifyContent(FlexAlign.Start)
 
         Row({space:'20lpx'}){
           Flex({alignItems:ItemAlign.Stretch}) {
             Row().width('5lpx')
               .backgroundColor('#e6e6e6').borderRadius('1lpx').margin({right:'20lpx'})
-            Text(`${item.content}`)
+            Text(`${row.item.content}`)
               .fontSize('30lpx')
               .fontColor('#555555')
               .maxLines(3)
@@ -81,7 +81,7 @@ function MsgItem(item:MessageRespData,type:'0'|'1'|'2'){
         .justifyContent(FlexAlign.Start)
 
         Row(){
-          Text(`${item.msgTime}`).fontSize('25lpx').fontColor('##b2b2b4')
+          Text(`${row.item.msgTime}`).fontSize('25lpx').fontColor('##b2b2b4')
         }.width('100%')
         .justifyContent(FlexAlign.Start)
 
@@ -98,17 +98,17 @@ function MsgItem(item:MessageRespData,type:'0'|'1'|'2'){
     // 关注
     Row({space:'40lpx'}){
       Row(){
-        Image(item.targetUserAvatar).width('90lpx').height('90lpx').borderRadius('45lpx').margin({top:'40lpx'})
+        Image(row.item.targetUserAvatar).width('90lpx').height('90lpx').borderRadius('45lpx').margin({top:'40lpx'})
       }.alignItems(VerticalAlign.Top)
       Column({space:'20lpx'}){
         Row({space:'20lpx'}){
-          Text(`${item.targetNickname}`).fontColor('#4c6184').fontSize('40lpx').fontWeight(600)
-          Text(`${item.msgItemTypeDesc}`).fontSize('40lpx').fontWeight(600)
+          Text(`${row.item.targetNickname}`).fontColor('#4c6184').fontSize('40lpx').fontWeight(600)
+          Text(`${row.item.msgItemTypeDesc}`).fontSize('40lpx').fontWeight(600)
         }.width('100%')
         .justifyContent(FlexAlign.Start)
 
         Row(){
-          Text(`${item.msgTime}`).fontSize('25lpx').fontColor('##b2b2b4')
+          Text(`${row.item.msgTime}`).fontSize('25lpx').fontColor('##b2b2b4')
         }.width('100%')
         .justifyContent(FlexAlign.Start)
 
@@ -166,11 +166,11 @@ export struct Like {
           LoadingProgress().width('200lpx')
         } else {
           List() {
-            ForEach(this.messageListViewModel.data, (item: MessageRespData) => {
+            Repeat<MessageRespData>(this.messageListViewModel.data).each((row: RepeatItem<MessageRespData>) => {
               ListItem() {
-                MsgItem(item, this.param.type)
+                MsgItem(row, this.param.type)
               }
-            })
+            }).virtualScroll()
           }
           .backgroundColor('#f8f8f8')
           .scrollBar(BarState.Off)

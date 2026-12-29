@@ -39,16 +39,16 @@ export struct FreshPage {
   build() {
     Refresh({ refreshing: $$this.refreshing }) {
       List() {
-        ForEach(this.arr, (item: number) => {
+        Repeat<number>(this.arr).each((row: RepeatItem<number>) => {
           ListItem() {
-            Text('' + item)
+            Text('' + row.item)
               .width('100%')
               .height(80)
               .fontSize(16)
               .textAlign(TextAlign.Center)
               .backgroundColor(0xFFFFFF)
           }.borderWidth(1)
-        }, (item: string) => item)
+        }).virtualScroll()
 
 
         ListItem() {
